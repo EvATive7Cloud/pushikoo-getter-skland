@@ -1,13 +1,27 @@
-<div align="center">
-
 # pushikoo-getter-skland
 
-Skland (森空岛) getter for Pushikoo.
+Getter for the feed of a [Skland](https://www.skland.com) account, for [Pushikoo](https://github.com/Pushikoo/Pushikoo) 0.x.
 
-[![uv](https://img.shields.io/endpoint?url=https://raw.githubusercontent.com/astral-sh/uv/main/assets/badge/v0.json)](https://github.com/astral-sh/uv)
-[![GitHub Actions Workflow Status](https://img.shields.io/github/actions/workflow/status/EvATive7Cloud/pushikoo-getter-skland/package.yml)](https://github.com/EvATive7Cloud/pushikoo-getter-skland/actions)
-[![Python](https://img.shields.io/pypi/pyversions/pushikoo-getter-skland)](https://pypi.org/project/pushikoo-getter-skland)
-[![PyPI version](https://badge.fury.io/py/pushikoo-getter-skland.svg)](https://pypi.org/project/pushikoo-getter-skland)
-[![License](https://img.shields.io/github/license/EvATive7Cloud/pushikoo-getter-skland.svg)](https://pypi.org/project/pushikoo-getter-skland/)
+The plugin is a Python package loaded by the 0.x host through [pushikoo-interface](https://github.com/Pushikoo/pushikoo-interface). It has not been ported to the HTTP protocol and does not run on Pushikoo 1.x.
 
-</div>
+## Configuration
+
+| Scope | Field | Default | Meaning |
+|---|---|---|---|
+| Plugin | `page_size_min`, `page_size_max` | `5`, `11` | Range from which the page size of each feed request is chosen at random |
+| Instance | `phone`, `password` | empty | Hypergryph account |
+
+## Messages
+
+Each article is one message with title, author, time, link and, if available, the location of the author. The text includes mentions, links and Bilibili video addresses. Images are included, animated images are not.
+
+## Development
+
+The packages `hypergryph-api` and `skland-api` come from a private index:
+
+```sh
+uv sync --extra dev --extra-index-url https://<credentials>@pypi.evative7.host/simple/
+uv run pytest
+```
+
+A `vX.Y.Z` tag publishes the package to PyPI and creates a GitHub release.
